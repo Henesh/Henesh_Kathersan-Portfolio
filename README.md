@@ -25,9 +25,23 @@ The companion React + Recharts dashboard provides period-based spending summarie
 
 Python · FastAPI · EasyOCR · PyMuPDF · Mistral 7B · Ollama · Firebase Firestore · React · Recharts · Telegram Bot API · Activepieces · Docker · Firebase Hosting
 
+## Internship
+
+Since September 2026 I have been an AI Engineer Intern at Avinity Analytics. The Internship section covers the AI Virtual Office, the Employee App, the outlet data pipeline and my coding agent dashboard, with a scripted simulation of how an agent task waits for a person's approval.
+
 ## Portfolio
 
 The portfolio is a lightweight static site built with HTML, CSS and JavaScript. It is designed to work with GitHub Pages, Netlify or Firebase Hosting.
+
+```
+index.html            all content, with icons built in
+style.css             original design
+ui-enhancements.css   animations, interactions, internship section, responsive fixes
+main.js               interactions
+assets/               photo, fonts, icon and share image
+```
+
+Fonts and icons are served from this repository, so the site loads no outside scripts.
 
 ## Local preview
 
