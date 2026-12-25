@@ -1,55 +1,44 @@
-# Henesh Kathresan — AI Engineer Portfolio
+# Henesh Kathresan, portfolio
 
-Personal portfolio for Henesh Kathresan, an Artificial Intelligence student at Universiti Teknikal Malaysia Melaka (UTeM).
+Live at **https://henesh.github.io/Henesh_Kathersan-Portfolio/**
 
-## Featured Project — SmartSave
+My personal site: what I'm building at my internship, my final year project SmartSave, other projects, and how to reach me.
 
-SmartSave is a privacy-first AI financial advisory system for Malaysian university students. Users can log expenses through Telegram using text, receipt photos or PDF receipts. The system routes inputs through Activepieces to a FastAPI backend, performs OCR/PDF extraction and intelligent categorization, stores transactions in Firebase Firestore, and provides grounded saving recommendations using a locally hosted Mistral 7B model through Ollama.
+## What's on the page
 
-The companion React + Recharts dashboard provides period-based spending summaries, category analytics, budget progress, transaction management and the latest AI advice.
+- **The office.** A small isometric scene where a robot fetches an answer and asks for approval before it acts, like the agents I build at work. It is scripted, with no language model behind it.
+- **SmartSave categoriser.** Type an expense such as `nasi lemak rm8.50` and a small browser version of the weighted-keyword categoriser sorts it. Nothing is saved or sent.
 
-### Architecture
+## SmartSave results
 
-`Telegram → Activepieces → FastAPI → OCR / PDF Parser / Categorizer / Validation → Firestore → React Dashboard`
+| Measure | Result |
+| --- | --- |
+| Categorisation accuracy | 86.7% (137 of 158 labelled transactions, macro F1 0.868) |
+| Amount and recipient from Malaysian bank PDFs | 100% of the test set |
+| Average image OCR | 0.57 s |
+| Average PDF extraction | 0.17 s |
+| Average saving tip from local Mistral 7B | 4.89 s |
 
-### SmartSave results
+`Telegram → Activepieces → FastAPI → OCR and categoriser → Firestore → Mistral 7B → React dashboard`
 
-- 86.7% categorization accuracy (macro F1: 0.868, n=158 labeled transactions)
-- 100% amount + merchant/recipient extraction accuracy on Malaysian bank PDF receipts after the bidirectional-search parser fix
-- ~0.57s average image OCR processing
-- ~0.17s average PDF extraction
-- ~2ms categorization
-- ~4.89s average local Mistral tip generation
+## Files
 
-### Technology
+```
+index.html          all the content
+style.css           colours, type and layout
+js/office.js        the office scene and robot
+js/categoriser.js   the expense categoriser
+assets/             photos, fonts, icon and share image
+```
 
-Python · FastAPI · EasyOCR · PyMuPDF · Mistral 7B · Ollama · Firebase Firestore · React · Recharts · Telegram Bot API · Activepieces · Docker · Firebase Hosting
+Plain HTML, CSS and JavaScript. No build step and no outside scripts.
 
-## Portfolio
-
-The portfolio is a lightweight static site built with HTML, CSS and JavaScript. It is designed to work with GitHub Pages, Netlify or Firebase Hosting.
-
-## Local preview
+## Run it locally
 
 ```bash
 python -m http.server 5500
 ```
 
-Then open `http://localhost:5500`.
+Then open `http://localhost:5500`. GitHub Pages publishes the `main` branch.
 
-## GitHub Pages deployment
-
-1. Open **Settings → Pages** in the repository.
-2. Select **Deploy from a branch**.
-3. Select the `main` branch and `/ (root)`.
-4. Save and wait for the Pages deployment to complete.
-
-There is no Node.js build step or backend dependency, so the repository can be deployed directly as static files.
-
-## Production checklist
-
-- Replace placeholder project links with exact project repositories or live demos.
-- Add `henesh.jpg` if a real profile image is desired; the current hero uses an initials fallback so the page remains functional without the image.
-- Use HTTPS on the final domain.
-- Verify external social links and email before publishing.
-- Check the final site on desktop and mobile browsers.
+Fonts: Anybody and Schibsted Grotesk, both under the SIL Open Font License (see `assets/fonts`).
