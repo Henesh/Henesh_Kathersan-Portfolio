@@ -1,49 +1,44 @@
-# Henesh Kathresan — AI Engineer Portfolio
+# Henesh Kathresan, portfolio
 
-Personal portfolio for Henesh Kathresan, an Artificial Intelligence student at Universiti Teknikal Malaysia Melaka (UTeM).
+An explorable 3D workshop. Live at **https://henesh.github.io/Henesh_Kathersan-Portfolio/**
 
-## Featured Project — SmartSave
+Fly between seven places, tap objects to see what they do, and find six hidden surprises. In a hurry? **Quick view** shows everything on one page.
 
-SmartSave is a privacy-first AI financial advisory system for Malaysian university students. Users can log expenses through Telegram using text, receipt photos or PDF receipts. The system routes inputs through Activepieces to a FastAPI backend, performs OCR/PDF extraction and intelligent categorization, stores transactions in Firebase Firestore, and provides grounded saving recommendations using a locally hosted Mistral 7B model through Ollama.
+| Place | What you can do |
+| --- | --- |
+| About | Switch the lamp and turn night into day |
+| Internship | Approve an agent's work, clear a ticket, speed up the data pipeline |
+| SmartSave | Scan a receipt and drop a coin in the jar |
+| Projects | Spin the table and pick one of seven projects |
+| Experiments | Six fun builds, with why each worked or failed and what I learned |
+| Skills | Open the drawers |
+| Contact | Launch a paper plane |
 
-The companion React + Recharts dashboard provides period-based spending summaries, category analytics, budget progress, transaction management and the latest AI advice.
+**Getting around:** tap a place, use the bar at the bottom, scroll, or press the left and right arrow keys. Drag to look around. Escape goes back to the whole room.
 
-### Architecture
+## SmartSave results
 
-`Telegram → Activepieces → FastAPI → OCR / PDF Parser / Categorizer / Validation → Firestore → React Dashboard`
+- 86.7% categorisation accuracy (137 of 158 labelled transactions, macro F1 0.868)
+- 100% amount and recipient extraction on the Malaysian bank PDFs tested
+- 0.57 s average image OCR, 0.17 s average PDF extraction, 4.89 s average local Mistral 7B tip
 
-### SmartSave results
+`Telegram → Activepieces → FastAPI → OCR and categoriser → Firestore → React dashboard`
 
-- 86.7% categorization accuracy (macro F1: 0.868, n=158 labeled transactions)
-- 100% amount + merchant/recipient extraction accuracy on Malaysian bank PDF receipts after the bidirectional-search parser fix
-- ~0.57s average image OCR processing
-- ~0.17s average PDF extraction
-- ~2ms categorization
-- ~4.89s average local Mistral tip generation
-
-### Technology
-
-Python · FastAPI · EasyOCR · PyMuPDF · Mistral 7B · Ollama · Firebase Firestore · React · Recharts · Telegram Bot API · Activepieces · Docker · Firebase Hosting
-
-## Internship
-
-Since September 2026 I have been an AI Engineer Intern at Avinity Analytics. The Internship section covers the AI Virtual Office, the Employee App, the outlet data pipeline and my coding agent dashboard, with a scripted simulation of how an agent task waits for a person's approval.
-
-## Portfolio
-
-The portfolio is a lightweight static site built with HTML, CSS and JavaScript. It is designed to work with GitHub Pages, Netlify or Firebase Hosting.
+## Files
 
 ```
-index.html            all content, with icons built in
-style.css             original design
-ui-enhancements.css   animations, interactions, internship section, responsive fixes
-main.js               interactions
-assets/               photo, fonts, icon and share image
+index.html       all the text, readable without 3D
+style.css        layout, panels, Quick view
+js/main.js       navigation, panels, sound, surprises
+js/world.js      the room, its objects and interactions
+js/kit.js        shape builder, robots, screens, animation helpers
+vendor/          three.js (MIT licence)
+assets/          photos, fonts, icon, share image
 ```
 
-Fonts and icons are served from this repository, so the site loads no outside scripts.
+No build step. To change text, edit `index.html`.
 
-## Local preview
+## Run it locally
 
 ```bash
 python -m http.server 5500
@@ -51,19 +46,8 @@ python -m http.server 5500
 
 Then open `http://localhost:5500`.
 
-## GitHub Pages deployment
+## How it stays fast
 
-1. Open **Settings → Pages** in the repository.
-2. Select **Deploy from a branch**.
-3. Select the `main` branch and `/ (root)`.
-4. Save and wait for the Pages deployment to complete.
+Every object is built in code, so there are no 3D models to download. Shapes are merged to keep drawing work low, shadows are drawn once, and the picture gets less sharp by itself if a device struggles. If 3D isn't available, visitors get Quick view.
 
-There is no Node.js build step or backend dependency, so the repository can be deployed directly as static files.
-
-## Production checklist
-
-- Replace placeholder project links with exact project repositories or live demos.
-- Add `henesh.jpg` if a real profile image is desired; the current hero uses an initials fallback so the page remains functional without the image.
-- Use HTTPS on the final domain.
-- Verify external social links and email before publishing.
-- Check the final site on desktop and mobile browsers.
+Fonts: DM Sans and Space Grotesk, SIL Open Font License.
